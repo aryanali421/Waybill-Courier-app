@@ -1,0 +1,117 @@
+/* ==================================================================
+   Dearloom (v15 stage 2) · Looks: papers, borders, fonts, envelopes
+   Works on the book page (.bk-paper), the journey sheet (.jr-paper)
+   and the maker's preview (.mk-paper).
+   ================================================================== */
+.lk-on{background-color:var(--paper);isolation:isolate}
+.lk-on .jr-title,.lk-on .jr-quote-title{font-family:var(--hfont,var(--font))}
+.lk-on .jr-body,.lk-on .jr-quote{font-family:var(--font)}
+.lk-on.lk-t-script .jr-title,.lk-on.lk-t-flowing .jr-title{font-weight:400;letter-spacing:0;line-height:1.15}
+.lk-on.lk-t-script .jr-title{font-size:clamp(40px,6.4vw,64px)}
+.lk-on.lk-t-hand .jr-title,.lk-on.lk-t-neat .jr-title{font-weight:600}
+.lk-on.lk-f-typewriter .jr-body{font-size:clamp(16px,1.9vw,19px);line-height:1.75;letter-spacing:.01em}
+.lk-on.lk-f-modern .jr-body{font-size:clamp(16px,1.8vw,18.5px);line-height:1.75}
+.lk-on.lk-f-neat .jr-body{font-size:clamp(21px,2.6vw,25px);line-height:1.5}
+.lk-on.lk-f-flowing .jr-body{font-size:clamp(22px,2.7vw,27px);line-height:1.45}
+.lk-on.lk-big .jr-body{font-size:clamp(25px,3vw,31px);line-height:1.35}
+.lk-on.lk-dark{box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.lk-on.lk-dark .jr-polaroid{background:#f4ead6}
+.lk-on.lk-dark:after{opacity:.25}
+
+/* ---------- Papers ---------- */
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-cream{background-image:radial-gradient(rgba(120,90,60,.06) .6px,transparent .8px),linear-gradient(170deg,rgba(255,255,255,.5),rgba(255,255,255,0) 45%,rgba(120,90,60,.06));background-size:4px 4px,100% 100%}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-white{background-image:linear-gradient(175deg,#fff,rgba(255,255,255,0) 60%,rgba(0,0,0,.025))}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-ivory{background-image:repeating-linear-gradient(90deg,rgba(130,100,60,.05) 0 1px,transparent 1px 5px),linear-gradient(170deg,rgba(255,255,255,.6),rgba(120,90,60,.05))}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-parchment{background-image:radial-gradient(ellipse at 20% 15%,rgba(255,250,235,.7),transparent 55%),radial-gradient(ellipse at 85% 90%,rgba(150,100,40,.22),transparent 55%),radial-gradient(ellipse at 90% 10%,rgba(160,110,50,.14),transparent 40%),radial-gradient(rgba(110,70,30,.08) .7px,transparent 1px);background-size:100% 100%,100% 100%,100% 100%,5px 5px;box-shadow:inset 0 0 60px rgba(130,80,30,.25)}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-blush{background-image:radial-gradient(ellipse at 80% 0,rgba(255,255,255,.7),transparent 50%),radial-gradient(rgba(190,90,110,.06) .6px,transparent .8px);background-size:100% 100%,4px 4px}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-sage{background-image:radial-gradient(ellipse at 15% 10%,rgba(255,255,255,.6),transparent 50%),radial-gradient(rgba(70,100,60,.07) .6px,transparent .8px);background-size:100% 100%,4px 4px}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-sky{background-image:radial-gradient(ellipse at 85% 10%,rgba(255,255,255,.7),transparent 50%),radial-gradient(rgba(60,90,130,.06) .6px,transparent .8px);background-size:100% 100%,4px 4px}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-lilac{background-image:radial-gradient(ellipse at 10% 90%,rgba(255,255,255,.6),transparent 50%),radial-gradient(rgba(100,70,140,.07) .6px,transparent .8px);background-size:100% 100%,4px 4px}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-kraft{background-image:radial-gradient(rgba(90,55,20,.22) .8px,transparent 1.1px),radial-gradient(rgba(255,240,210,.35) .7px,transparent 1px),linear-gradient(160deg,rgba(255,240,210,.25),rgba(90,55,20,.12));background-size:7px 7px,11px 11px,100% 100%;background-position:0 0,3px 5px,0 0}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-lined{background-image:linear-gradient(90deg,transparent 46px,rgba(214,80,90,.45) 46px 47.5px,transparent 47.5px),repeating-linear-gradient(180deg,transparent 0 31px,rgba(80,120,190,.28) 31px 32px);background-position:0 0,0 18px}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-grid{background-image:linear-gradient(rgba(80,140,170,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(80,140,170,.18) 1px,transparent 1px);background-size:22px 22px}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-dotted{background-image:radial-gradient(rgba(90,80,70,.28) 1.1px,transparent 1.4px);background-size:20px 20px}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-linen{background-image:repeating-linear-gradient(0deg,rgba(120,100,70,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(120,100,70,.06) 0 1px,transparent 1px 3px)}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-watercolour{background-image:radial-gradient(ellipse 45% 35% at 12% 12%,rgba(240,160,180,.28),transparent 70%),radial-gradient(ellipse 50% 40% at 92% 88%,rgba(130,180,220,.3),transparent 70%),radial-gradient(ellipse 35% 25% at 88% 14%,rgba(250,210,140,.25),transparent 70%),radial-gradient(ellipse 30% 30% at 8% 92%,rgba(170,210,160,.25),transparent 70%)}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-newsprint{background-image:radial-gradient(rgba(40,40,40,.1) .6px,transparent .9px),linear-gradient(170deg,rgba(255,255,255,.3),rgba(60,50,40,.06));background-size:3px 3px,100% 100%}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-midnight{background-image:radial-gradient(1px 1px at 12% 20%,#fff8,transparent),radial-gradient(1px 1px at 72% 12%,#fff9,transparent),radial-gradient(1.4px 1.4px at 88% 64%,#fffa,transparent),radial-gradient(1px 1px at 30% 82%,#fff7,transparent),radial-gradient(1px 1px at 55% 45%,#fff6,transparent),radial-gradient(ellipse at 50% 0,rgba(110,130,220,.25),transparent 60%),repeating-radial-gradient(circle at 50% 120%,transparent 0 60px,rgba(201,170,100,.07) 60px 61px)}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-noir{background-image:radial-gradient(ellipse at 20% 10%,rgba(255,220,170,.08),transparent 55%),radial-gradient(rgba(255,240,220,.05) .7px,transparent 1px);background-size:100% 100%,4px 4px}
+:is(.bk-paper,.jr-paper).lk-on.lk-p-lined:after,:is(.bk-paper,.jr-paper).lk-on.lk-p-grid:after,:is(.bk-paper,.jr-paper).lk-on.lk-p-dotted:after{opacity:.4}
+
+/* ---------- Borders ---------- */
+.lk-b{position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:-1;color:#b8913f;display:block}
+.lk-dark .lk-b{color:#d8b56a}
+.lk-b-rule{inset:16px;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+.lk-b-double{inset:12px;border:4px double color-mix(in srgb,var(--ink) 45%,transparent)}
+.lk-b-gilt{inset:12px;border:1.5px solid currentColor;box-shadow:inset 0 0 0 4px transparent,inset 0 0 0 5px color-mix(in srgb,currentColor 55%,transparent)}
+.lk-b-deco{inset:10px;border:1px solid currentColor;outline:1px solid color-mix(in srgb,currentColor 50%,transparent);outline-offset:-6px}
+.lk-b-aged{box-shadow:inset 0 0 0 1px rgba(110,70,30,.15),inset 0 0 30px rgba(120,70,20,.32),inset 0 0 90px rgba(120,70,20,.16)}
+.lk-b-airmail{border:10px solid transparent;border-image:repeating-linear-gradient(-45deg,#c8384a 0 12px,transparent 12px 20px,#2f4a7a 20px 32px,transparent 32px 40px) 10}
+.lk-b-lace{inset:8px;border:7px dotted color-mix(in srgb,var(--ink) 18%,transparent);border-radius:14px}
+.lk-b-lace:after{content:'';position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:8px}
+.lk-b-postal{inset:14px;border:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent);color:color-mix(in srgb,#5a4a6e 70%,transparent)}
+.lk-b-atlas{inset:12px;border:1px solid currentColor;color:#c9a35a}
+.lk-c{position:absolute;width:clamp(34px,7vw,58px);aspect-ratio:1;display:block}
+.lk-c svg{width:100%;height:100%;display:block;overflow:visible}
+.lk-c.tl{top:-2px;left:-2px}.lk-c.tr{top:-2px;right:-2px;transform:scaleX(-1)}.lk-c.bl{bottom:-2px;left:-2px;transform:scaleY(-1)}.lk-c.br{bottom:-2px;right:-2px;transform:scale(-1)}
+.lk-b-botanical .lk-c{width:clamp(56px,12vw,96px);top:6px;left:6px}
+.lk-b-botanical .lk-c.tr,.lk-b-botanical .lk-c.bl{display:none}
+.lk-b-botanical .lk-c.br{top:auto;left:auto;bottom:6px;right:6px}
+.lk-b-hearts .lk-c{width:clamp(30px,6vw,46px);margin:10px}
+.lk-b-atlas .lk-c{width:clamp(44px,9vw,74px)}
+.lk-pm{position:absolute;right:4%;top:3%;width:clamp(90px,22%,150px);rotate:-8deg;opacity:.75}
+.lk-pm svg{width:100%;display:block}
+.lk-tape{position:absolute;top:-14px;width:clamp(90px,24%,150px);display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
+.lk-tape.l{left:-26px;rotate:-38deg}.lk-tape.r{right:-26px;rotate:36deg}
+.lk-tape svg{width:100%;display:block}
+
+/* ---------- Things placed by hand ---------- */
+.lk-deco{position:absolute;inset:0;pointer-events:none;z-index:4}
+.lk-di{position:absolute;translate:-50% -50%;rotate:var(--r,0deg);line-height:0}
+.lk-di .lk-art{display:block;width:100%}
+.lk-di svg{width:100%;height:100%;display:block;overflow:visible}
+.lk-di .lk-art svg.stk{filter:drop-shadow(0 3px 4px rgba(40,25,15,.25))}
+.lk-photo{display:block;width:100%}
+.lk-photo img{display:block;width:100%;height:auto;border-radius:2px}
+.lk-photo.framed{background:#fffdf8;padding:6% 6% 18%;box-shadow:0 6px 16px rgba(40,25,15,.28)}
+.lk-note{display:block;line-height:1.2;font-size:clamp(16px,2.6cqw,30px);white-space:pre-wrap;text-align:center}
+.lk-emoji{display:block;font-size:clamp(28px,7cqw,72px);text-align:center;line-height:1}
+.jr-paper.lk-on,.bk-paper.lk-on,.mk-paper{container-type:inline-size}
+.lk-on .lk-deco .lk-di{animation:lk-pop .7s calc(var(--n,0) * 90ms + .4s) cubic-bezier(.2,1.4,.4,1) both}
+@keyframes lk-pop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+.jr-sheet.done .lk-di,.bk-page.done .lk-di{animation:none}
+
+/* The scattered stickers can hang over the edge without being cut off. */
+.bk-sheet,.jr-sheet{contain:layout style}
+.jr-decor,.bk-paper .jr-decor{filter:drop-shadow(0 3px 5px rgba(40,25,15,.22))}
+
+/* ---------- Envelopes and seals ---------- */
+.lk-env .jr-env-back,.lk-env .bk-env-back{background:linear-gradient(180deg,var(--env2),color-mix(in srgb,var(--env2) 85%,#000))}
+.lk-env .jr-env-front,.lk-env .bk-env-front{background:linear-gradient(165deg,var(--env1),var(--env3))}
+.lk-env .jr-env-flap,.lk-env .bk-env-flap{background:linear-gradient(180deg,var(--env3),var(--env2))}
+.lk-env-air .jr-env-front,.lk-env-air .bk-env-front{background:linear-gradient(165deg,var(--env1),var(--env3));box-shadow:inset 0 0 0 7px transparent}
+.lk-env-air .jr-env-front:before,.lk-env-air .bk-env-front:before{content:'';position:absolute;inset:0;border:8px solid transparent;border-image:repeating-linear-gradient(-45deg,#c8384a 0 10px,transparent 10px 16px,#2f4a7a 16px 26px,transparent 26px 32px) 8;pointer-events:none}
+.lk-env-dark .jr-env-to{color:#f4e6c8}
+.lk-env .jr-seal .h,.lk-env .bk-seal .h{background:radial-gradient(circle at 34% 30%,var(--seal1),var(--seal2) 55%,var(--seal3))}
+.lk-env .jr-seal,.lk-env .bk-seal{filter:drop-shadow(0 6px 10px color-mix(in srgb,var(--seal3) 70%,transparent))}
+.lk-more{margin-top:1.1em}
+.lk-more p{margin:0 0 .8em}
+.lk-more-big{font-size:1.3em;line-height:1.35}
+.lk-more-quote{font-style:italic;border-left:2px solid color-mix(in srgb,var(--ink) 35%,transparent);padding-left:1em;font-size:1.1em}
+.lk-more-small{font-size:.86em;opacity:.85}
+.lk-more-ps{font-family:'Caveat','Segoe Script',cursive;font-size:1.25em;rotate:-1deg}
+.lk-more-ps p:first-child:before{content:'P.S. ';font-weight:600}
+.lk-crop{display:block;width:100%;overflow:hidden;position:relative}
+.lk-crop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.lk-photo.f-plain{background:#fff;padding:4%;box-shadow:0 5px 14px rgba(40,25,15,.25)}
+.lk-photo.f-round{padding:0;background:none;box-shadow:0 6px 16px rgba(40,25,15,.3);border-radius:14px;overflow:hidden}
+.lk-photo.f-round img,.lk-photo.f-round .lk-crop{border-radius:14px}
+.lk-photo.f-circle{padding:0;background:none;border-radius:50%;overflow:hidden;box-shadow:0 0 0 5px #fff,0 8px 18px rgba(40,25,15,.3)}
+.lk-photo.f-tape{background:#fff;padding:4% 4% 6%;box-shadow:0 5px 14px rgba(40,25,15,.25);position:relative}
+.lk-photo.f-tape .lk-ptape{position:absolute;left:30%;top:-8%;width:40%;rotate:-4deg;display:block}
+.lk-photo.f-tape .lk-ptape svg{width:100%;display:block}
+.lk-photo.f-none{padding:0;background:none;box-shadow:none}
+/* These papers list their own layers; without their own sizes they took the
+   base grain's 4px size, which tiled their patterns into a dotted mesh
+   (worst on Midnight chart). Each fills the page once. */
+:is(.bk-paper,.jr-paper,.mk-paper):is(.lk-p-white,.lk-p-ivory,.lk-p-lined,.lk-p-linen,.lk-p-watercolour,.lk-p-midnight){background-size:100% 100%}

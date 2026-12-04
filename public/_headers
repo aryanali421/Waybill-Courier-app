@@ -1,0 +1,14 @@
+# Scripts and styles carry a content fingerprint (?v=…) in their address,
+# so browsers can keep them for a year and still get every update.
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/email-art/*
+  Cache-Control: public, max-age=2592000
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/letter.html
+  Cache-Control: no-cache

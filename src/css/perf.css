@@ -1,0 +1,47 @@
+/* ==================================================================
+   Dearloom (v16.4) · Smooth on phones, same animations
+   ================================================================== */
+/* 1. No more animated colour variables on the reader's root (see perf.js). */
+#jr{transition:none;container-type:size}
+.jr-ghost{pointer-events:none!important;transition:opacity 2.5s cubic-bezier(.62,.02,.22,1),transform 2.5s cubic-bezier(.62,.02,.22,1),translate 2.9s cubic-bezier(.45,0,.25,1)!important;will-change:opacity,transform}
+.jr-sky{will-change:opacity}
+/* Things whose brightness follows night/day now ease on their own, just themselves. */
+.jr-clouds span{transition:opacity 2.6s ease}
+
+/* 2. Sun and moon glide by transform instead of left/top (no layout per frame). */
+#jr .jr-sun{left:0!important;top:0!important;transition:translate 2.9s cubic-bezier(.45,0,.25,1)}
+#jr.jr-instant .jr-sun{transition:none}
+
+/* 3. Soft shapes drawn as gradients instead of live blur filters. */
+.jr-clouds span{filter:none;background:radial-gradient(closest-side,#fff 0%,rgba(255,255,255,.75) 38%,rgba(255,255,255,.25) 70%,transparent 100%);will-change:transform}
+.jr-env-shadow{filter:none;background:radial-gradient(closest-side,rgba(0,0,0,.42),rgba(0,0,0,.2) 55%,transparent)}
+
+/* 4. On phones and tablets: the same motion without blur, which is the
+      most expensive thing a phone can animate. */
+@media (max-width:900px),(pointer:coarse){
+  @keyframes jr-ink{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:none}}
+  @keyframes jr-rise-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes jr-zoom{to{opacity:0;transform:scale(1.16) translateY(-30px)}}
+  @keyframes jr-develop{from{filter:brightness(1.6) sepia(.6) saturate(.3)}to{filter:none}}
+  #jr .jr-btn,.jr-nav,.jr-reply,.sp-modal,.hm-step,.mo-calm,#jr .jr-top-r > *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .jr-nav{background:rgba(22,16,30,.72)}
+  /* The desk's faint dotted background repaints on every scroll; plain on phones. */
+  .dk{background-image:radial-gradient(ellipse 80% 60% at 50% -10%,var(--dk-glow,rgba(255,255,255,.5)),transparent 70%)!important;background-size:100% 100%!important}
+}
+#jr-stage{contain:layout style}
+
+/* Signature pad: the letter's own paper behind the ink. */
+.sig-box[style*="--sig-paper"] .sig-pad{background:var(--sig-paper)}
+.sig-box[style*="--sig-paper"] .sig-had svg{background:var(--sig-paper);border-radius:8px;padding:6px 10px}
+.sig-darkpaper .sig-pad{box-shadow:inset 0 0 0 1px rgba(255,240,210,.25),inset 0 2px 14px rgba(0,0,0,.3)}
+.sig-darkpaper .sig-line{border-bottom-color:rgba(255,240,210,.32)!important}
+.sig-darkpaper .sig-x,.sig-darkpaper .sig-pad p{color:rgba(255,240,210,.6)!important}
+
+/* Contrast */
+.jr-kicker{color:color-mix(in srgb,var(--ink) 68%,transparent)}
+.jr-paper.lk-dark .jr-kicker{color:color-mix(in srgb,var(--ink) 82%,transparent)}
+html[data-theme=light] .lt-actions .lt-del{border-color:rgba(160,70,30,.45);color:#9c3f16}
+html[data-theme=light] .lt-actions .lt-del:hover{background:rgba(160,70,30,.08)}
+/* Preview envelope: room for handwriting that leans past its box. */
+.mk-env .to{max-width:64%;padding:.1em .35em .15em .1em;margin-left:-.1em;line-height:1.2}
+body > footer{color:var(--muted)}

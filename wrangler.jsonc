@@ -1,0 +1,22 @@
+// Dearloom on Cloudflare Workers.
+// Secrets (keys and tokens) are NOT written here: add them in the Cloudflare
+// dashboard under Settings → Variables and Secrets (see DEPLOY.md).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dearloom",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  // Keep the settings typed into the Cloudflare dashboard when GitHub deploys.
+  "keep_vars": true,
+  // The website: every file in /public is served directly, fast and free.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "none"
+  },
+  // Send scheduled letters every 5 minutes, even when nobody is on the site.
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,1 @@
+account(),(async()=>{await dlLoadDraft();const e=new URLSearchParams(location.search).get("letter");window.UNFOLD_EMBED?preview(window.UNFOLD_EMBED):new URLSearchParams(location.search).has("preview")?openLink("preview"):e&&/^[\w-]+$/.test(e)?openLink(e):readerRoute?preview(demo):home()})();
