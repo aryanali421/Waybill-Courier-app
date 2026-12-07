@@ -216,6 +216,25 @@ The free-hosting blueprint now creates a service called `dearloom`.
   - Readable small text on every desk colour, the header button in light mode, and Delete.
   - The preview envelope no longer clips names.
 
+## v18.1 · Forgot password
+- "Forgot password?" on both sign-in forms (the account page and the desk's Send step).
+- It emails a one-time link (via Mailjet) that works for 30 minutes. Choosing a new password signs you in and signs out every other device.
+- Safe by design: the same answer whether or not an email has an account; only a hash of the link's code is stored; at most 3 links an hour, one a minute; the code is removed from the address bar as soon as the page opens.
+- Accounts from the old server can use it too, instead of asking the owner to reset them.
+- Needs nothing new in Cloudflare: it uses the same Mailjet settings and `PUBLIC_URL` (or the site address it remembers). A new `resets` table is created automatically.
+
+## v18 · The nostalgic touch, a writer's toolbar and a quiet helper
+- **Fonts are now part of the site** (`public/fonts`, 22 files). Before, they came from Google Fonts, and on networks that block it the site fell back to Comic-Sans-like system fonts. Now every visitor sees Fraunces, Literata and the letter fonts, including Nastaliq for Urdu.
+- **The desk is a wooden desk** with Day and Night moods; you write on a sheet of paper with a postmark, washi tape and typewriter labels.
+- **Home page:** a sealed envelope. Scroll (or tap the seal) and the wax cracks, the flap opens and the letter slides out. With less motion it simply shows open.
+- **Real wax** everywhere (envelope, letter, desk tabs, sent stamp): hand-pressed, slightly uneven, with drips, and it cracks in two when broken.
+- **Hands-on openings:** drag the ribbon until it unties; press and hold the seal until it cracks. A quick tap still works.
+- **Toolbar like a word processor** (bold, italic, underline, colours, fonts, sizes, lists, alignment, dividers, drop cap, links) plus a small bubble when you select words, so single words can have their own font.
+- **Instant preview:** the letter on the right updates as you type and follows the page you're on.
+- **The quiet helper (Groq):** ✧ Help in each writing box gives ideas when you're stuck, or polishes your own words (fix, warmer, shorter, more poetic) in English, Urdu or Roman Urdu. You always choose to use it or keep yours, and can put yours back. After choosing an occasion, Dearloom shows why it picked the look, world, song and opening, and can suggest chapter questions. It never writes the letter for you. Needs `GROQ_API_KEY` in Cloudflare (Variables and Secrets) and a signed-in writer.
+- **Urdu:** each paragraph sets its own direction, so Urdu reads right to left in Nastaliq next to English and Roman Urdu.
+- **The reader chooses how words appear:** Words: Ink (written in one by one), Fade, or Instant. Remembered on their device.
+
 ## v17 · Paper is square, wax is round, and lighter to load
 
 - **Design system** (`src/css/design.css`):
@@ -228,3 +247,20 @@ The free-hosting blueprint now creates a service called `dearloom`.
   - Every file is minified and fingerprinted, so browsers cache it for a year and refetch only what changed.
   - Fonts connect earlier.
 - **Folder layout:** edit **`src/js`** and **`src/css`**, then run **`npm run build`**. That writes the small files into `public/` and updates the fingerprints in both HTML pages. Commit `public/` as usual; Cloudflare needs no new settings.
+
+## v17.1 · Fewer files (112 → 44)
+
+Files that always load together are now joined, in their original order:
+- **Scripts (`src/js`):**
+  - `core.js`: compat, app, store, stickers
+  - `reader.js`: sound, journey, rich, mood, ask, seal
+  - `letter.js`: book, safe, theme, sign, keep, media, looks, worlds, moments, atmos
+  - `account.js`: letters
+  - `finish.js`: paper, perf, design, start
+  - Desk only: `desk-stickers.js`, `desk-write.js` (free, studio), `desk-maker.js` (maker, deco), `desk.js`
+
+  Each joined file marks where every original file begins.
+- **Styles (`src/css`):** `base`, `looks`, `desk`, `finish`, built into a single `public/css/site.css`.
+- **The letter page** loads only the 5 reader groups; the site loads all 9.
+
+Checked after joining: all 44 reference screens are pixel-identical, and every sound, sticker, desk, letter-page, download, access-code and quality test passes.

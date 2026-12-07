@@ -1,0 +1,249 @@
+/* ################################################################
+   perf.css
+   ################################################################ */
+/* ==================================================================
+   Dearloom (v16.4) · Smooth on phones, same animations
+   ================================================================== */
+/* 1. No more animated colour variables on the reader's root (see perf.js). */
+#jr{transition:none;container-type:size}
+.jr-ghost{pointer-events:none!important;transition:opacity 2.5s cubic-bezier(.62,.02,.22,1),transform 2.5s cubic-bezier(.62,.02,.22,1),translate 2.9s cubic-bezier(.45,0,.25,1)!important;will-change:opacity,transform}
+.jr-sky{will-change:opacity}
+/* Things whose brightness follows night/day now ease on their own, just themselves. */
+.jr-clouds span{transition:opacity 2.6s ease}
+
+/* 2. Sun and moon glide by transform instead of left/top (no layout per frame). */
+#jr .jr-sun{left:0!important;top:0!important;transition:translate 2.9s cubic-bezier(.45,0,.25,1)}
+#jr.jr-instant .jr-sun{transition:none}
+
+/* 3. Soft shapes drawn as gradients instead of live blur filters. */
+.jr-clouds span{filter:none;background:radial-gradient(closest-side,#fff 0%,rgba(255,255,255,.75) 38%,rgba(255,255,255,.25) 70%,transparent 100%);will-change:transform}
+.jr-env-shadow{filter:none;background:radial-gradient(closest-side,rgba(0,0,0,.42),rgba(0,0,0,.2) 55%,transparent)}
+
+/* 4. On phones and tablets: the same motion without blur, which is the
+      most expensive thing a phone can animate. */
+@media (max-width:900px),(pointer:coarse){
+  @keyframes jr-ink{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:none}}
+  @keyframes jr-rise-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes jr-zoom{to{opacity:0;transform:scale(1.16) translateY(-30px)}}
+  @keyframes jr-develop{from{filter:brightness(1.6) sepia(.6) saturate(.3)}to{filter:none}}
+  #jr .jr-btn,.jr-nav,.jr-reply,.sp-modal,.hm-step,.mo-calm,#jr .jr-top-r > *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .jr-nav{background:rgba(22,16,30,.72)}
+  /* The desk's faint dotted background repaints on every scroll; plain on phones. */
+  .dk{background-image:radial-gradient(ellipse 80% 60% at 50% -10%,var(--dk-glow,rgba(255,255,255,.5)),transparent 70%)!important;background-size:100% 100%!important}
+}
+#jr-stage{contain:layout style}
+
+/* Signature pad: the letter's own paper behind the ink. */
+.sig-box[style*="--sig-paper"] .sig-pad{background:var(--sig-paper)}
+.sig-box[style*="--sig-paper"] .sig-had svg{background:var(--sig-paper);border-radius:8px;padding:6px 10px}
+.sig-darkpaper .sig-pad{box-shadow:inset 0 0 0 1px rgba(255,240,210,.25),inset 0 2px 14px rgba(0,0,0,.3)}
+.sig-darkpaper .sig-line{border-bottom-color:rgba(255,240,210,.32)!important}
+.sig-darkpaper .sig-x,.sig-darkpaper .sig-pad p{color:rgba(255,240,210,.6)!important}
+
+/* Contrast */
+.jr-kicker{color:color-mix(in srgb,var(--ink) 68%,transparent)}
+.jr-paper.lk-dark .jr-kicker{color:color-mix(in srgb,var(--ink) 82%,transparent)}
+html[data-theme=light] .lt-actions .lt-del{border-color:rgba(160,70,30,.45);color:#9c3f16}
+html[data-theme=light] .lt-actions .lt-del:hover{background:rgba(160,70,30,.08)}
+/* Preview envelope: room for handwriting that leans past its box. */
+.mk-env .to{max-width:64%;padding:.1em .35em .15em .1em;margin-left:-.1em;line-height:1.2}
+body > footer{color:var(--muted)}
+
+/* ################################################################
+   design.css
+   ################################################################ */
+/* ==================================================================
+   Dearloom (v17) · Design system
+   One rule: PAPER IS SQUARE, WAX IS ROUND.
+     Paper   (cards, inputs, panels, menus, letters, messages)  3–4 px
+     Control (every button, chip, tab, page pill)               8 px
+     Wax     (seal tabs, ticks, icon buttons, the send seal)     circles
+   One spacing scale that grows smoothly from a 320 px phone to a
+   1920 px screen, so nothing is cramped and nothing floats.
+   ================================================================== */
+:root{
+  --r-paper:4px; --r-ctl:8px; --r-wax:50%;
+  /* fluid spacing: phone → desktop */
+  --s1:4px; --s2:8px;
+  --s3:clamp(10px,.45vw + 8.5px,14px);
+  --s4:clamp(14px,.75vw + 11px,20px);
+  --s5:clamp(18px,1.2vw + 13px,28px);
+  --s6:clamp(24px,2vw + 16px,40px);
+  --s7:clamp(32px,3.2vw + 20px,64px);
+  --s8:clamp(44px,5vw + 24px,104px);
+  --tap:44px;
+  --hair:1px solid var(--line,rgba(70,48,28,.13));
+}
+
+/* ---------- PAPER: 4 px ---------- */
+input,textarea,select,.paper,.panel,.lib-card,.lib-mail,.lt-card,.tr-live,.tr-box,.kp-box,.sp-box,.sig-box,.sp-item,.sp-upload,.kp-list li,.kp-choice,.seal-step,.seal-signin,.st-panel,.sig-pad,.desk-card,.hm-step,.ask-card,.ask-add,.rt-bar,.ff-bar,.ff-menu,.jr-reply,.safe-letter,.dl-skel-card,.dc-panel,.dc-panel .stk-picker,.stk-picker,
+.dk-pick,.dk-start,.dk-ex,.dk-occ-b,.dk-font,.dk-tile,.dk-in,.dk-rt.rt,.dk-mail,.dk-check,.dk-adder,.dk-signin,.dk-set,.dk-sound,.dk-state,.dk-menu,.dk-add,.dk-signbtn,.dk-sig .sig-show,.dk-prompt,.dk-pagechip,.dk-sent .seal-link input,
+.dk-pv,.dk-mini,.dk-mini .dk-pv,.dk-pick-art,.dk-moodart,.dk-stk,.dk-big,.dk-type,.dk-addphoto,.dk-picks.swatches .dk-pick-art,.dk-mini-sw:not(.seal) > span,.hm-card-env,.dk-tile .mk-atm,.dk-tile .fx-mini,
+.dk-picks.tall .dk-pick-art .mk-tart,.dk-picks.tall .dk-pick-art .mk-wart,.mk-tart,.mk-wart,.dk-toast,#notice,#jr #notice,.bk-notice,.mk-notice,.desk-notice,.dk-mail .jr-inbox{border-radius:var(--r-paper)}
+.dk-sheet-in{border-radius:6px 6px 0 0}
+.dk-mini:after{border-radius:0 0 var(--r-paper) var(--r-paper)}
+.jr-inbox{border-radius:var(--r-paper) var(--r-paper) 0 0}#mail-frame{border-radius:0 0 var(--r-paper) var(--r-paper)}
+.dk-tag,.lt-pill{border-radius:3px}
+
+/* ---------- CONTROLS: 8 px ---------- */
+button,.btn,.dk-next,.dk-chip,.dk-try,.dk-tool,.dk-cta-read,.dk-pg,.dk-sheet-nav button,.dk-menu button,.dk-subs em,
+#jr .jr-btn,.bk .bk-btn,.bk .jr-reply .jr-btn,.lt-actions button,.safe-btn,.desk-chip,.lib-mail .btn,.st-chips button,header nav button,button.big,.lib-cta button,
+.stk-tabs button,#jr .ask-chip,.mo-arrive .bk-hint,.mo-arrive .bk-meta,.hm-card-cta button,.dc-frames button,.dc-panel .mk-row button,.dc-filebtn,.dc-selbar button,.dc-tabs button,.dc-sizes button,.kp-actions button,.sig-tools button,.dk-seal-tab,.dk-bar .dk-seal-tab{border-radius:var(--r-ctl)}
+.jr-nav,.bk-nav,.dc-selbar{border-radius:calc(var(--r-ctl) + 4px)}
+/* the dk-pg page pills keep their round number inside */
+.dk-pg{padding-left:6px}
+
+/* ---------- WAX: circles ---------- */
+.dk-seal-tab i,.dk-tick,.dk-play,.dk-x,.dk-icon,.dk-wax,.dk-desk,.dk-start-art,.dk-pg em,.dk-sheet-x,.dk-mini-sw.seal > span,.dk-check i,.dk-ink,.dk-ink span,
+.music-toggle,.amb-btn,.ps-btn,.mo-calm,.jr-seal,.bk-seal,.dk-more summary:before{border-radius:var(--r-wax)!important}
+.dk-seal-go{border-radius:999px}
+
+/* ---------- Hairline edges: paper has an edge, not a glow ---------- */
+.dk-pick,.dk-start,.dk-occ-b,.dk-font,.dk-tile,.dk-ex{border:1px solid var(--dk-line2)}
+.dk-pick:nth-child(n){rotate:0deg}
+.dk-pick{box-shadow:0 1px 0 rgba(60,40,20,.04),0 10px 22px -18px rgba(60,40,20,.45)}
+.dk-pick:hover{transform:translateY(-1px)}
+
+/* ---------- Spacing: the desk ---------- */
+.dk-stage{padding:var(--s5) var(--s5) var(--s7);max-width:720px}
+.dk-head{padding:var(--s2) var(--s5)}
+.dk-rail{padding:var(--s5) var(--s4);gap:var(--s5)}
+.dk-side{padding:var(--s5)}
+.dk-kick{margin:var(--s3) 0 var(--s3)}
+.dk-q{margin:0 0 var(--s3)}
+.dk-hint{margin:0 0 var(--s5)}
+.dk-label{margin:var(--s5) 0 var(--s3)}
+.dk-field{margin:0 0 var(--s4)}
+.dk-picks{gap:var(--s3)}
+.dk-picks.tall,.dk-picks.swatches{gap:var(--s4)}
+.dk-pick{padding:var(--s3) calc(var(--s3) + 32px) var(--s3) var(--s3)}
+.dk-picks.tall .dk-pick,.dk-picks.swatches .dk-pick,.dk-picks.stack .dk-pick{padding:var(--s3) var(--s3) var(--s4)}
+.dk-chips,.dk-row,.dk-row.wrap,.dk-pagechips,.dk-prompts{gap:var(--s2)}
+.dk-grid{gap:var(--s3)}
+.dk-more{margin-top:var(--s5)}
+.dk-more summary{padding:var(--s4) 2px}
+.dk-foot{margin-top:var(--s6);gap:var(--s3)}
+.dk-begin-two{gap:var(--s4)}
+.dk-start{padding:var(--s5)}
+.dk-check li{padding:var(--s3) var(--s4)}
+.dk-signin{padding:var(--s4);gap:var(--s3)}
+.dk-contents{gap:var(--s2);margin:var(--s1) calc(-1 * var(--s1)) var(--s4)}
+.dk-occ{gap:var(--s3)}
+.dk-review-cta{margin-top:var(--s4);gap:var(--s4)}
+.dk-seal-go{margin-top:var(--s6)}
+@media(max-width:760px){
+  .dk-stage{padding:var(--s4) var(--s4) var(--s6)}
+  .dk-foot{margin:var(--s5) calc(-1 * var(--s4)) 0;padding:var(--s3) var(--s4)}
+  .dk-picks.tall,.dk-picks.swatches{margin:0 calc(-1 * var(--s4));padding:var(--s3) var(--s4) var(--s2);scroll-padding-inline:var(--s4)}
+  .dk-mini{margin:var(--s1) var(--s4) 0;width:calc(100% - 2 * var(--s4))}
+}
+/* very small phones (320–359 px): one more step of breathing room */
+@media(max-width:359px){
+  .dk-q{font-size:26px}
+  .dk-occ{grid-template-columns:1fr}
+  .dk-bar .dk-seal-tab span{font-size:11px}
+  .dk-next{padding:14px 16px;font-size:16px}
+}
+
+/* ---------- Tap targets: nothing smaller than a fingertip ---------- */
+.dk-chip,.dk-pg,.dk-pagechip,.dk-tool,.dk-try,.dk-menu button{min-height:40px}
+.dk-icon,.dk-sheet-x{width:var(--tap);height:var(--tap)}
+@media(pointer:coarse){.dk-link{padding:6px 0}.dk-chip,.dk-pg,.dk-pagechip{min-height:44px}}
+
+/* ---------- The reader's top bar: one row, one height, aligned ---------- */
+.jr-top{padding:var(--s3) var(--s4);gap:var(--s3)}
+.jr-top-l,.jr-top-r{display:flex;align-items:center;gap:var(--s2)}
+.jr-top-r > *{margin:0!important}
+#jr .jr-top .jr-btn,.bk-top .bk-btn{height:var(--tap);min-height:var(--tap);padding:0 var(--s4);font:500 14px/1 'Literata',Georgia,serif;letter-spacing:.01em}
+#jr .jr-top :is(.music-toggle,.amb-btn,.ps-btn,.mo-calm),.bk-top :is(.music-toggle,.mo-calm){width:var(--tap);height:var(--tap);min-width:var(--tap);padding:0!important;display:inline-grid!important;place-items:center;gap:0}
+.mo-calm span{display:none!important}
+.dl-ic{width:18px;height:18px;display:block}
+.jr-label{font:500 11px/1.2 'Literata',Georgia,serif;letter-spacing:.24em}
+.jr-kicker{font:500 10.5px/1.4 'Literata',Georgia,serif;letter-spacing:.26em}
+#jr .jr-btn{font-family:'Literata',Georgia,serif}
+.jr-nav{padding:6px;gap:var(--s3)}
+@media(max-width:560px){.jr-top{padding:var(--s2) var(--s3)}#jr .jr-top .jr-btn{padding:0 var(--s3)}}
+
+/* ---------- The letter page: generous, never cramped ---------- */
+.jr-paper{padding:clamp(26px,6vw,60px) clamp(20px,6vw,60px) clamp(28px,6vw,56px)}
+#jr-stage{padding-inline:var(--s4)}
+
+/* ---------- Home and My letters ---------- */
+.lib-home .lib-section{padding-block:var(--s8)}
+.lt-card{padding:var(--s5)}
+.lt-actions{gap:var(--s2)}
+header{padding-inline:var(--s5)}
+
+/* ---------- Touch: comfortable targets without changing the look ---------- */
+@media(pointer:coarse){
+  header nav button{min-height:44px}
+  .dk-brand{min-height:44px}
+  .dk-desk{position:relative;width:30px;height:30px}
+  .dk-desk:after{content:'';position:absolute;inset:-7px}
+  .dk-desks{gap:12px}
+}
+/* Reader: chapter dots keep their size but get a fingertip-sized tap area. */
+@media(pointer:coarse){.mo-arrive .bk-mic,.bk-mic{min-height:42px;padding-block:10px}}
+.jr-dot{position:relative}
+.jr-dot:before{content:'';position:absolute;left:50%;top:50%;width:36px;height:44px;translate:-50% -50%}
+.dk-ask{font-size:clamp(19px,5.4vw,32px);text-overflow:ellipsis}
+.mk-env .to{max-width:40%;text-overflow:ellipsis}
+/* Large screens: the preview grows instead of leaving empty space. */
+@media(min-width:1241px){.dk{grid-template-columns:clamp(220px,13vw,272px) minmax(0,1fr) clamp(360px,27vw,560px)}}
+@media(min-width:1600px){.dk-stage{max-width:760px}.dk-side{padding:var(--s6)}}
+
+/* ---------- v18 · Real wax ---------- */
+.dl-wax{display:block;width:100%;height:100%;overflow:visible}
+/* the reader's seal */
+.jr-seal.dl-real,.bk-seal.dl-real{filter:none;width:clamp(100px,25vw,124px);background:none;border-radius:0!important}
+.jr-seal.dl-real .h,.bk-seal.dl-real .h{background:none!important;box-shadow:none!important;border-radius:0!important;color:transparent;font-size:0;
+  transition:transform 1s cubic-bezier(.55,.05,.85,.45) .16s,opacity .4s ease .8s}
+.jr-seal.dl-real:before{inset:-6px;border-radius:50%}
+.jr-seal.dl-real:hover .h{filter:brightness(1.06)}
+.jr-seal.dl-real:active{scale:.965}
+.dl-crack{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dl-crack polyline{fill:none;stroke:rgba(30,6,10,.75);stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:110;stroke-dashoffset:110;transition:stroke-dashoffset .16s ease-out,opacity .3s .25s}
+.dl-real.broken .dl-crack polyline{stroke-dashoffset:0;opacity:0}
+.jr-seal.dl-real.broken .h.l{transform:translate(-58px,120px) rotate(-52deg);opacity:0}
+.jr-seal.dl-real.broken .h.r{transform:translate(52px,132px) rotate(44deg);opacity:0}
+html.dl-calm .jr-seal.dl-real .h{transition:opacity .3s}
+html.dl-calm .jr-seal.dl-real.broken .h{transform:none}
+/* envelopes (preview + home cards) */
+.mk-env .seal.dl-real{background:none!important;box-shadow:none!important;border-radius:0!important;width:70px;color:transparent}
+.dk-envart > span.dl-real{background:none!important;box-shadow:none!important;width:26px!important;height:26px!important;border-radius:0!important}
+.hm-card-env .dk-envart > span.dl-real{width:32%!important;height:auto!important;aspect-ratio:1}
+/* desk: tabs, ticks, begin screen, the send button and the sent stamp */
+.dk-seal-tab.here i{background:var(--wax-tab) center/122% no-repeat!important;box-shadow:none!important;color:rgba(255,236,224,.92);text-shadow:0 1px 0 rgba(0,0,0,.35),0 -.5px 0 rgba(255,255,255,.2)}
+.dk-pick.on .dk-tick{background:var(--wax-tick) center/130% no-repeat!important;box-shadow:none!important}
+.dk-start-art{background:var(--wax-tab) center/122% no-repeat!important;box-shadow:none!important;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.dk-wax.dl-real{background:none!important;box-shadow:none!important;width:46px;height:46px;font-size:0}
+.dk-sent .seal-stamp.dl-real{background:none!important;box-shadow:none!important;width:120px;height:120px;font-size:0;border:0}
+.dk-sent .seal-stamp.dl-real span{display:none}
+/* ribbon: follows the finger, bands and loops strain */
+.bk-bow.dragging{transition:none!important}
+.bk-gift.pulling{animation-play-state:paused}
+.bk-gift .bk-band.v{transform:translateY(calc(var(--pull) * 24px)) scaleY(calc(1 + var(--pull) * .04))}
+.bk-gift .bk-band.h{transform:translateX(calc(var(--pull) * 20px)) scaleX(calc(1 + var(--pull) * .04))}
+.bk-gift.pulling .bk-bow .loop{transition:transform .12s}
+.bk-gift .bk-bow .loop.l{transform:rotate(calc(var(--pull) * -26deg)) scaleX(calc(1 - var(--pull) * .18))}
+.bk-gift .bk-bow .loop.r{transform:rotate(calc(var(--pull) * 26deg)) scaleX(calc(1 - var(--pull) * .18))}
+/* seal: press and hold */
+.jr-seal.dl-real.pressing{scale:.94;transition:scale .7s cubic-bezier(.2,.6,.3,1)}
+.jr-seal.dl-real.pressing .dl-crack polyline{stroke-dashoffset:0;transition:stroke-dashoffset .72s cubic-bezier(.4,0,.6,1);opacity:1}
+.bk-bow,.bk-bow *,.bk-gift{touch-action:none!important;-webkit-user-select:none;user-select:none}
+.bk-lantern,.bk-lantern *,.bk-candle,.bk-fw svg{touch-action:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* ---------- v18 · Urdu and the reader's word setting ---------- */
+:is(.jr-paper,.dk-rt,.dk-pv,.dk-field) [dir=auto]:dir(rtl),.dk-rt[dir=auto]:dir(rtl){line-height:2.15;text-align:start}
+.jr-paper :is(h1,.jr-title):dir(rtl){line-height:1.7}
+:is(.dk-field input,.dk-field textarea):dir(rtl){line-height:2}
+html[data-words=fade] .jr-sheet.reveal .w{animation:jr-fade-in 1.3s ease .2s both!important}
+html[data-words=instant] .jr-sheet.reveal .w{animation:none!important;opacity:1!important}
+.dl-words b{font:600 13px 'Fraunces',Georgia,serif;letter-spacing:-.02em}
+@media(max-width:560px){.dl-words span{display:none}}
+
+/* ---------- v18.1 · Forgot password ---------- */
+.pw-forgot{margin-top:10px;padding:6px 0;border:0;background:none;color:var(--gold,#e6b96a);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:auto}
+.pw-forgot:hover{opacity:.85}
+.dk-signin .pw-forgot{margin:0;color:var(--dk-wax)}
+.pw-panel{max-width:560px}.pw-lead{line-height:1.6;opacity:.9;margin:0 0 18px}

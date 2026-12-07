@@ -1,0 +1,271 @@
+/* ################################################################
+   looks.css
+   ################################################################ */
+/* ==================================================================
+   Dearloom (v15 stage 2) · Looks: papers, borders, fonts, envelopes
+   Works on the book page (.bk-paper), the journey sheet (.jr-paper)
+   and the maker's preview (.mk-paper).
+   ================================================================== */
+.lk-on{background-color:var(--paper);isolation:isolate}
+.lk-on .jr-title,.lk-on .jr-quote-title{font-family:var(--hfont,var(--font))}
+.lk-on .jr-body,.lk-on .jr-quote{font-family:var(--font)}
+.lk-on.lk-t-script .jr-title,.lk-on.lk-t-flowing .jr-title{font-weight:400;letter-spacing:0;line-height:1.15}
+.lk-on.lk-t-script .jr-title{font-size:clamp(40px,6.4vw,64px)}
+.lk-on.lk-t-hand .jr-title,.lk-on.lk-t-neat .jr-title{font-weight:600}
+.lk-on.lk-f-typewriter .jr-body{font-size:clamp(16px,1.9vw,19px);line-height:1.75;letter-spacing:.01em}
+.lk-on.lk-f-modern .jr-body{font-size:clamp(16px,1.8vw,18.5px);line-height:1.75}
+.lk-on.lk-f-neat .jr-body{font-size:clamp(21px,2.6vw,25px);line-height:1.5}
+.lk-on.lk-f-flowing .jr-body{font-size:clamp(22px,2.7vw,27px);line-height:1.45}
+.lk-on.lk-big .jr-body{font-size:clamp(25px,3vw,31px);line-height:1.35}
+.lk-on.lk-dark{box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.lk-on.lk-dark .jr-polaroid{background:#f4ead6}
+.lk-on.lk-dark:after{opacity:.25}
+
+/* ---------- Papers ---------- */
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-cream{background-image:radial-gradient(rgba(120,90,60,.06) .6px,transparent .8px),linear-gradient(170deg,rgba(255,255,255,.5),rgba(255,255,255,0) 45%,rgba(120,90,60,.06));background-size:4px 4px,100% 100%}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-white{background-image:linear-gradient(175deg,#fff,rgba(255,255,255,0) 60%,rgba(0,0,0,.025))}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-ivory{background-image:repeating-linear-gradient(90deg,rgba(130,100,60,.05) 0 1px,transparent 1px 5px),linear-gradient(170deg,rgba(255,255,255,.6),rgba(120,90,60,.05))}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-parchment{background-image:radial-gradient(ellipse at 20% 15%,rgba(255,250,235,.7),transparent 55%),radial-gradient(ellipse at 85% 90%,rgba(150,100,40,.22),transparent 55%),radial-gradient(ellipse at 90% 10%,rgba(160,110,50,.14),transparent 40%),radial-gradient(rgba(110,70,30,.08) .7px,transparent 1px);background-size:100% 100%,100% 100%,100% 100%,5px 5px;box-shadow:inset 0 0 60px rgba(130,80,30,.25)}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-blush{background-image:radial-gradient(ellipse at 80% 0,rgba(255,255,255,.7),transparent 50%),radial-gradient(rgba(190,90,110,.06) .6px,transparent .8px);background-size:100% 100%,4px 4px}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-sage{background-image:radial-gradient(ellipse at 15% 10%,rgba(255,255,255,.6),transparent 50%),radial-gradient(rgba(70,100,60,.07) .6px,transparent .8px);background-size:100% 100%,4px 4px}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-sky{background-image:radial-gradient(ellipse at 85% 10%,rgba(255,255,255,.7),transparent 50%),radial-gradient(rgba(60,90,130,.06) .6px,transparent .8px);background-size:100% 100%,4px 4px}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-lilac{background-image:radial-gradient(ellipse at 10% 90%,rgba(255,255,255,.6),transparent 50%),radial-gradient(rgba(100,70,140,.07) .6px,transparent .8px);background-size:100% 100%,4px 4px}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-kraft{background-image:radial-gradient(rgba(90,55,20,.22) .8px,transparent 1.1px),radial-gradient(rgba(255,240,210,.35) .7px,transparent 1px),linear-gradient(160deg,rgba(255,240,210,.25),rgba(90,55,20,.12));background-size:7px 7px,11px 11px,100% 100%;background-position:0 0,3px 5px,0 0}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-lined{background-image:linear-gradient(90deg,transparent 46px,rgba(214,80,90,.45) 46px 47.5px,transparent 47.5px),repeating-linear-gradient(180deg,transparent 0 31px,rgba(80,120,190,.28) 31px 32px);background-position:0 0,0 18px}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-grid{background-image:linear-gradient(rgba(80,140,170,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(80,140,170,.18) 1px,transparent 1px);background-size:22px 22px}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-dotted{background-image:radial-gradient(rgba(90,80,70,.28) 1.1px,transparent 1.4px);background-size:20px 20px}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-linen{background-image:repeating-linear-gradient(0deg,rgba(120,100,70,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(120,100,70,.06) 0 1px,transparent 1px 3px)}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-watercolour{background-image:radial-gradient(ellipse 45% 35% at 12% 12%,rgba(240,160,180,.28),transparent 70%),radial-gradient(ellipse 50% 40% at 92% 88%,rgba(130,180,220,.3),transparent 70%),radial-gradient(ellipse 35% 25% at 88% 14%,rgba(250,210,140,.25),transparent 70%),radial-gradient(ellipse 30% 30% at 8% 92%,rgba(170,210,160,.25),transparent 70%)}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-newsprint{background-image:radial-gradient(rgba(40,40,40,.1) .6px,transparent .9px),linear-gradient(170deg,rgba(255,255,255,.3),rgba(60,50,40,.06));background-size:3px 3px,100% 100%}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-midnight{background-image:radial-gradient(1px 1px at 12% 20%,#fff8,transparent),radial-gradient(1px 1px at 72% 12%,#fff9,transparent),radial-gradient(1.4px 1.4px at 88% 64%,#fffa,transparent),radial-gradient(1px 1px at 30% 82%,#fff7,transparent),radial-gradient(1px 1px at 55% 45%,#fff6,transparent),radial-gradient(ellipse at 50% 0,rgba(110,130,220,.25),transparent 60%),repeating-radial-gradient(circle at 50% 120%,transparent 0 60px,rgba(201,170,100,.07) 60px 61px)}
+:is(.bk-paper,.jr-paper,.mk-paper).lk-p-noir{background-image:radial-gradient(ellipse at 20% 10%,rgba(255,220,170,.08),transparent 55%),radial-gradient(rgba(255,240,220,.05) .7px,transparent 1px);background-size:100% 100%,4px 4px}
+:is(.bk-paper,.jr-paper).lk-on.lk-p-lined:after,:is(.bk-paper,.jr-paper).lk-on.lk-p-grid:after,:is(.bk-paper,.jr-paper).lk-on.lk-p-dotted:after{opacity:.4}
+
+/* ---------- Borders ---------- */
+.lk-b{position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:-1;color:#b8913f;display:block}
+.lk-dark .lk-b{color:#d8b56a}
+.lk-b-rule{inset:16px;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+.lk-b-double{inset:12px;border:4px double color-mix(in srgb,var(--ink) 45%,transparent)}
+.lk-b-gilt{inset:12px;border:1.5px solid currentColor;box-shadow:inset 0 0 0 4px transparent,inset 0 0 0 5px color-mix(in srgb,currentColor 55%,transparent)}
+.lk-b-deco{inset:10px;border:1px solid currentColor;outline:1px solid color-mix(in srgb,currentColor 50%,transparent);outline-offset:-6px}
+.lk-b-aged{box-shadow:inset 0 0 0 1px rgba(110,70,30,.15),inset 0 0 30px rgba(120,70,20,.32),inset 0 0 90px rgba(120,70,20,.16)}
+.lk-b-airmail{border:10px solid transparent;border-image:repeating-linear-gradient(-45deg,#c8384a 0 12px,transparent 12px 20px,#2f4a7a 20px 32px,transparent 32px 40px) 10}
+.lk-b-lace{inset:8px;border:7px dotted color-mix(in srgb,var(--ink) 18%,transparent);border-radius:14px}
+.lk-b-lace:after{content:'';position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:8px}
+.lk-b-postal{inset:14px;border:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent);color:color-mix(in srgb,#5a4a6e 70%,transparent)}
+.lk-b-atlas{inset:12px;border:1px solid currentColor;color:#c9a35a}
+.lk-c{position:absolute;width:clamp(34px,7vw,58px);aspect-ratio:1;display:block}
+.lk-c svg{width:100%;height:100%;display:block;overflow:visible}
+.lk-c.tl{top:-2px;left:-2px}.lk-c.tr{top:-2px;right:-2px;transform:scaleX(-1)}.lk-c.bl{bottom:-2px;left:-2px;transform:scaleY(-1)}.lk-c.br{bottom:-2px;right:-2px;transform:scale(-1)}
+.lk-b-botanical .lk-c{width:clamp(56px,12vw,96px);top:6px;left:6px}
+.lk-b-botanical .lk-c.tr,.lk-b-botanical .lk-c.bl{display:none}
+.lk-b-botanical .lk-c.br{top:auto;left:auto;bottom:6px;right:6px}
+.lk-b-hearts .lk-c{width:clamp(30px,6vw,46px);margin:10px}
+.lk-b-atlas .lk-c{width:clamp(44px,9vw,74px)}
+.lk-pm{position:absolute;right:4%;top:3%;width:clamp(90px,22%,150px);rotate:-8deg;opacity:.75}
+.lk-pm svg{width:100%;display:block}
+.lk-tape{position:absolute;top:-14px;width:clamp(90px,24%,150px);display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
+.lk-tape.l{left:-26px;rotate:-38deg}.lk-tape.r{right:-26px;rotate:36deg}
+.lk-tape svg{width:100%;display:block}
+
+/* ---------- Things placed by hand ---------- */
+.lk-deco{position:absolute;inset:0;pointer-events:none;z-index:4}
+.lk-di{position:absolute;translate:-50% -50%;rotate:var(--r,0deg);line-height:0}
+.lk-di .lk-art{display:block;width:100%}
+.lk-di svg{width:100%;height:100%;display:block;overflow:visible}
+.lk-di .lk-art svg.stk{filter:drop-shadow(0 3px 4px rgba(40,25,15,.25))}
+.lk-photo{display:block;width:100%}
+.lk-photo img{display:block;width:100%;height:auto;border-radius:2px}
+.lk-photo.framed{background:#fffdf8;padding:6% 6% 18%;box-shadow:0 6px 16px rgba(40,25,15,.28)}
+.lk-note{display:block;line-height:1.2;font-size:clamp(16px,2.6cqw,30px);white-space:pre-wrap;text-align:center}
+.lk-emoji{display:block;font-size:clamp(28px,7cqw,72px);text-align:center;line-height:1}
+.jr-paper.lk-on,.bk-paper.lk-on,.mk-paper{container-type:inline-size}
+.lk-on .lk-deco .lk-di{animation:lk-pop .7s calc(var(--n,0) * 90ms + .4s) cubic-bezier(.2,1.4,.4,1) both}
+@keyframes lk-pop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+.jr-sheet.done .lk-di,.bk-page.done .lk-di{animation:none}
+
+/* The scattered stickers can hang over the edge without being cut off. */
+.bk-sheet,.jr-sheet{contain:layout style}
+.jr-decor,.bk-paper .jr-decor{filter:drop-shadow(0 3px 5px rgba(40,25,15,.22))}
+
+/* ---------- Envelopes and seals ---------- */
+.lk-env .jr-env-back,.lk-env .bk-env-back{background:linear-gradient(180deg,var(--env2),color-mix(in srgb,var(--env2) 85%,#000))}
+.lk-env .jr-env-front,.lk-env .bk-env-front{background:linear-gradient(165deg,var(--env1),var(--env3))}
+.lk-env .jr-env-flap,.lk-env .bk-env-flap{background:linear-gradient(180deg,var(--env3),var(--env2))}
+.lk-env-air .jr-env-front,.lk-env-air .bk-env-front{background:linear-gradient(165deg,var(--env1),var(--env3));box-shadow:inset 0 0 0 7px transparent}
+.lk-env-air .jr-env-front:before,.lk-env-air .bk-env-front:before{content:'';position:absolute;inset:0;border:8px solid transparent;border-image:repeating-linear-gradient(-45deg,#c8384a 0 10px,transparent 10px 16px,#2f4a7a 16px 26px,transparent 26px 32px) 8;pointer-events:none}
+.lk-env-dark .jr-env-to{color:#f4e6c8}
+.lk-env .jr-seal .h,.lk-env .bk-seal .h{background:radial-gradient(circle at 34% 30%,var(--seal1),var(--seal2) 55%,var(--seal3))}
+.lk-env .jr-seal,.lk-env .bk-seal{filter:drop-shadow(0 6px 10px color-mix(in srgb,var(--seal3) 70%,transparent))}
+.lk-more{margin-top:1.1em}
+.lk-more p{margin:0 0 .8em}
+.lk-more-big{font-size:1.3em;line-height:1.35}
+.lk-more-quote{font-style:italic;border-left:2px solid color-mix(in srgb,var(--ink) 35%,transparent);padding-left:1em;font-size:1.1em}
+.lk-more-small{font-size:.86em;opacity:.85}
+.lk-more-ps{font-family:'Caveat',Georgia,serif;font-size:1.25em;rotate:-1deg}
+.lk-more-ps p:first-child:before{content:'P.S. ';font-weight:600}
+.lk-crop{display:block;width:100%;overflow:hidden;position:relative}
+.lk-crop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.lk-photo.f-plain{background:#fff;padding:4%;box-shadow:0 5px 14px rgba(40,25,15,.25)}
+.lk-photo.f-round{padding:0;background:none;box-shadow:0 6px 16px rgba(40,25,15,.3);border-radius:14px;overflow:hidden}
+.lk-photo.f-round img,.lk-photo.f-round .lk-crop{border-radius:14px}
+.lk-photo.f-circle{padding:0;background:none;border-radius:50%;overflow:hidden;box-shadow:0 0 0 5px #fff,0 8px 18px rgba(40,25,15,.3)}
+.lk-photo.f-tape{background:#fff;padding:4% 4% 6%;box-shadow:0 5px 14px rgba(40,25,15,.25);position:relative}
+.lk-photo.f-tape .lk-ptape{position:absolute;left:30%;top:-8%;width:40%;rotate:-4deg;display:block}
+.lk-photo.f-tape .lk-ptape svg{width:100%;display:block}
+.lk-photo.f-none{padding:0;background:none;box-shadow:none}
+/* These papers list their own layers; without their own sizes they took the
+   base grain's 4px size, which tiled their patterns into a dotted mesh
+   (worst on Midnight chart). Each fills the page once. */
+:is(.bk-paper,.jr-paper,.mk-paper):is(.lk-p-white,.lk-p-ivory,.lk-p-lined,.lk-p-linen,.lk-p-watercolour,.lk-p-midnight){background-size:100% 100%}
+
+/* ################################################################
+   worlds.css
+   ################################################################ */
+/* ==================================================================
+   Dearloom (v15 stage 2) · Reading worlds
+   ================================================================== */
+.wd-frame{position:absolute;inset:0;z-index:3;pointer-events:none}
+.wd-frame i{position:absolute;display:block}
+
+/* Seasons: trees take the colour of the season */
+.wd-seasons .jr-layer.mid .tree rect{fill:var(--near)}
+.wd-seasons .jr-layer.mid .crown{fill:color-mix(in srgb,var(--glow) 18%,var(--mid));opacity:.95}
+
+/* Seaside */
+.wd-seaside .jr-layer.far .sea{fill:var(--far)}
+.wd-seaside .jr-layer.far .glint{fill:none;stroke:color-mix(in srgb,var(--glow) 70%,transparent);stroke-width:1.4;stroke-linecap:round;opacity:.55}
+.wd-seaside .jr-layer.far .lighthouse{fill:color-mix(in srgb,var(--far) 55%,#000)}
+.wd-seaside .jr-layer.far .beam{fill:var(--glow);opacity:calc(.3 + var(--night) * .7)}
+.wd-seaside .jr-layer.far .sail{fill:color-mix(in srgb,var(--glow) 60%,var(--far))}
+.wd-seaside .jr-layer.mid .fence{fill:color-mix(in srgb,var(--mid) 60%,#000)}
+.wd-seaside .jr-layer.near .grass{fill:none;stroke:color-mix(in srgb,var(--near) 70%,#2a3a1a);stroke-width:1.6;stroke-linecap:round}
+.wd-seaside .jr-layer.near svg{fill:var(--near)}
+
+/* Train window: wooden frame, curtains, a gentle rock */
+.wd-train .pane{inset:0;border:clamp(18px,3.6vw,44px) solid #3b2618;border-radius:clamp(24px,5vw,60px);box-shadow:inset 0 0 0 3px #6a4428,inset 0 0 40px rgba(0,0,0,.45),0 0 0 200px #2a1a10}
+.wd-train .curtain{top:0;bottom:0;width:clamp(30px,7vw,90px);background:repeating-linear-gradient(90deg,#7a2c3c 0 10px,#8e3a4a 10px 18px,#6a2433 18px 24px);box-shadow:0 0 18px rgba(0,0,0,.5)}
+.wd-train .curtain.l{left:0;border-radius:0 0 60% 0;clip-path:polygon(0 0,100% 0,60% 55%,100% 100%,0 100%)}
+.wd-train .curtain.r{right:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,40% 55%)}
+.wd-train .sill{left:0;right:0;bottom:0;height:clamp(16px,3vh,30px);background:linear-gradient(#5a3a22,#3b2618);box-shadow:0 -4px 10px rgba(0,0,0,.35)}
+.wd-train.wd-moving .jr-layer{transition-duration:2.9s}
+.wd-train .jr-sky,.wd-train .jr-layer{animation:wd-rock 3.2s ease-in-out infinite}
+@keyframes wd-rock{0%,100%{translate:0 0}50%{translate:0 1.5px}}
+.wd-train .jr-layer.mid svg rect{fill:color-mix(in srgb,var(--mid) 55%,#000)}
+
+/* Rainy café window */
+.wd-cafe .jr-layer .win{fill:var(--glow);opacity:calc(.15 + var(--night) * .8)}
+.wd-cafe .jr-layer.near svg{fill:#3a2a20}
+.wd-cafe .fog{inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(230,235,240,.28),transparent 60%),linear-gradient(180deg,rgba(220,228,236,.08),rgba(220,228,236,.2))}
+.wd-cafe .drops{top:-60px;left:0;right:0;bottom:0;background-image:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55) 0 1px,rgba(255,255,255,.12) 1.6px,transparent 2.6px),radial-gradient(circle at 30% 30%,rgba(255,255,255,.45) 0 1.2px,rgba(255,255,255,.1) 2px,transparent 3.4px);background-size:53px 60px,89px 60px;background-position:0 0,23px 31px;opacity:.7;animation:wd-drip 16s linear infinite;will-change:transform}
+@keyframes wd-drip{to{transform:translateY(60px)}}
+.wd-cafe .bar{background:linear-gradient(90deg,#2a1d16,#4a3424,#2a1d16)}
+.wd-cafe .bar.v{top:0;bottom:0;left:50%;width:clamp(10px,1.4vw,18px);translate:-50% 0}
+.wd-cafe .bar.h{left:0;right:0;top:38%;height:clamp(10px,1.4vw,18px);background:linear-gradient(#2a1d16,#4a3424,#2a1d16)}
+.wd-cafe:before{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;border:clamp(16px,3vw,36px) solid #2a1d16;box-shadow:inset 0 0 0 3px #4a3424,inset 0 0 50px rgba(0,0,0,.5)}
+.wd-cafe .cup{position:absolute;left:clamp(16px,4vw,60px);bottom:clamp(10px,2vh,24px);width:clamp(70px,11vw,130px)}
+.wd-cafe .steam{animation:wd-steam 3s ease-in-out infinite}
+@keyframes wd-steam{0%,100%{opacity:.2;translate:0 2px}50%{opacity:.7;translate:0 -3px}}
+@media(max-width:600px){.wd-cafe .cup{display:none}.wd-cafe .bar.h{top:18%}}
+
+/* Old cinema reel */
+.wd-cinema .jr-sun,.wd-cinema .jr-clouds{display:none}
+.wd-cinema .jr-sky{background:radial-gradient(ellipse at 50% 0,#5a4030 0,#1a120c 60%,#0c0806)}
+.wd-cinema .beam{left:50%;top:-10%;width:140%;height:120%;translate:-50% 0;background:conic-gradient(from 166deg at 50% 0,transparent 0deg,rgba(255,236,200,.12) 10deg,rgba(255,236,200,.18) 14deg,rgba(255,236,200,.12) 18deg,transparent 28deg);mix-blend-mode:screen}
+.wd-cinema .strip{top:-60px;bottom:-60px;width:clamp(26px,4vw,48px);background:#0c0806 repeating-linear-gradient(180deg,transparent 0 10px,#d9c9a8 10px 26px,transparent 26px 40px) center/14px 40px no-repeat;background-repeat:repeat-y;animation:wd-reel 1.2s linear infinite;opacity:.85}
+.wd-cinema .strip.l{left:0}.wd-cinema .strip.r{right:0}
+@keyframes wd-reel{to{translate:0 40px}}
+.wd-cinema .grain{inset:-50%;background-image:radial-gradient(rgba(255,240,210,.09) 1px,transparent 1.4px),radial-gradient(rgba(0,0,0,.25) 1px,transparent 1.4px);background-size:7px 9px,11px 13px;animation:wd-grain .5s steps(4) infinite;opacity:.6}
+@keyframes wd-grain{25%{translate:-3% 2%}50%{translate:2% -3%}75%{translate:-2% -1%}}
+.wd-cinema .flick{inset:0;background:rgba(255,240,210,.04);animation:wd-flick .18s steps(2) infinite}
+@keyframes wd-flick{50%{opacity:.3}}
+.wd-cinema .jr-paper{filter:sepia(.28)}
+.wd-cinema .jr-paper img{filter:sepia(.5) contrast(1.05)}
+.wd-cinema.wd-cut .wd-cinema .flick,.wd-cinema.wd-cut .flick{animation:wd-cut .9s ease both,wd-flick .18s steps(2) infinite}
+@keyframes wd-cut{0%{background:rgba(255,240,210,0)}20%{background:rgba(255,240,210,.5)}35%{background:rgba(0,0,0,.6)}100%{background:rgba(255,240,210,.04)}}
+@media(max-width:600px){.wd-cinema .strip{width:18px;background-size:8px 40px}}
+
+/* Night sky atlas */
+.wd-stars .jr-clouds{display:none}
+.wd-atlas{background:repeating-radial-gradient(circle at 50% 130%,transparent 0 120px,rgba(201,170,100,.06) 120px 121px),repeating-conic-gradient(from 0deg at 50% 130%,transparent 0 9deg,rgba(201,170,100,.05) 9deg 9.15deg)}
+.wd-const{position:absolute;inset:0;width:100%;height:100%}
+.wd-const .ln{stroke:rgba(230,215,170,.0);stroke-width:1.3;stroke-dasharray:3 5;transition:stroke 1.6s .8s}
+.wd-const .ln.lit{stroke:rgba(230,215,170,.6)}
+.wd-const .st path{fill:rgba(255,246,220,.35);transition:fill 1.2s .6s}
+.wd-const .st .halo{fill:rgba(255,236,190,.0);transition:fill 1.2s .6s}
+.wd-const .st.lit path{fill:#fff1c4}
+.wd-const .st.lit .halo{fill:rgba(255,236,190,.12)}
+.wd-const .st.here .halo{fill:rgba(255,236,190,.26);animation:wd-pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wd-pulse{50%{scale:1.5;opacity:.5}}
+.wd-stars .jr-layer.mid .obs{fill:color-mix(in srgb,var(--mid) 70%,#000)}
+.wd-stars .jr-layer.mid .slit{fill:var(--glow);opacity:.5}
+
+html.dl-calm .wd-frame *,html.dl-calm .wd-train .jr-sky,html.dl-calm .wd-train .jr-layer{animation:none!important}
+
+/* Openings, effects and atmosphere in every world */
+#jr{--chrome:#f6ecd8;--chrome-soft:rgba(246,236,216,.78)}
+#jr .mo-fx{z-index:3}
+#jr.mo-front .mo-fx{z-index:5}
+#jr .mo-atm{z-index:auto}
+.mo-arrive{margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--chrome)}
+.mo-arrive .bk-for,.mo-arrive .bk-kick,.mo-arrive .bk-hint,.mo-arrive .bk-meta{text-shadow:0 2px 14px rgba(10,8,20,.55),0 1px 3px rgba(10,8,20,.5)}
+.mo-arrive .bk-mic{background:rgba(20,14,10,.35);border:1px solid rgba(255,248,236,.4);color:#fff8ec;border-radius:999px;padding:9px 16px}
+.mo-arrive .bk-hint,.mo-arrive .bk-meta{background:rgba(12,9,20,.38);padding:4px 16px;border-radius:999px}
+.mo-arrive .bk-meta{margin-top:10px}
+
+/* By candlelight: a letter travelling along a candlelit mantelpiece */
+.wd-book .jr-sun,.wd-book .jr-clouds{display:none}
+.wd-book .jr-sky{background:radial-gradient(ellipse at 50% 30%,var(--sky2),var(--sky1) 75%)}
+.wd-book .jr-layer.far .shelf{fill:color-mix(in srgb,var(--far) 85%,#000)}
+.wd-book .jr-layer.far .spine.s0{fill:#4a2a1e}.wd-book .jr-layer.far .spine.s1{fill:#2f3a2a}.wd-book .jr-layer.far .spine.s2{fill:#3a2a40}.wd-book .jr-layer.far .spine.s3{fill:#5a4020}
+.wd-book .jr-layer.far svg{opacity:.55}
+.wd-book .jr-layer.mid .mantel{fill:var(--mid)}
+.wd-book .jr-layer.mid .mantel-lip{fill:color-mix(in srgb,var(--mid) 70%,#c08a50)}
+.wd-book .jr-layer.mid .prop{fill:color-mix(in srgb,var(--mid) 60%,#000)}
+.wd-book .jr-layer.mid .prop .sprig{fill:none;stroke:color-mix(in srgb,var(--mid) 50%,#6b8f5a);stroke-width:2}
+.wd-book .jr-layer.mid .frame-in{fill:color-mix(in srgb,var(--glow) 18%,#2a1a10)}
+.wd-book .jr-lamp .wax{fill:#efe1c4}
+.wd-book .jr-lamp .post{stroke:#3a2a1c;stroke-width:1.5;fill:none}
+.wd-book .jr-lamp .flame{fill:transparent;transition:fill 1s .6s}
+.wd-book .jr-lamp.lit .flame{fill:#ffc35c;animation:wd-flame 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wd-flame{50%{scale:.92 1.08}}
+.wd-candle .warm{inset:0;background:radial-gradient(ellipse 60% 50% at 50% 100%,rgba(255,170,80,.18),transparent 70%);animation:bk-flick 3.2s ease-in-out infinite}
+
+/* Lo-fi Japan: a cosy window over a sleepy town */
+.wd-lofi .jr-clouds span{opacity:calc(.22 - var(--night) * .18)}
+.wd-lofi .jr-layer.far .fuji{fill:color-mix(in srgb,var(--far) 85%,#fff)}
+.wd-lofi .jr-layer.far .fuji .cap{fill:color-mix(in srgb,var(--glow) 55%,#fff)}
+.wd-lofi .jr-layer.far .city{fill:var(--far)}
+.wd-lofi .jr-layer .win{fill:var(--glow);opacity:calc(.2 + var(--night) * .7)}
+.wd-lofi .jr-layer.mid .house rect:not(.win):not(.vend){fill:var(--mid)}
+.wd-lofi .jr-layer.mid .roof{fill:color-mix(in srgb,var(--mid) 70%,#000)}
+.wd-lofi .jr-layer.mid .vend{fill:#cfe8ff;opacity:calc(.25 + var(--night) * .6)}
+.wd-lofi .jr-layer.mid .pole{fill:color-mix(in srgb,var(--mid) 60%,#000)}
+.wd-lofi .jr-layer.mid .wire{fill:none;stroke:color-mix(in srgb,var(--mid) 50%,#000);stroke-width:1.4}
+.wd-lofi .jr-layer.mid .torii{fill:#b8384a;opacity:.85}
+.wd-lofi .jr-lamp.chochin .bulb{fill:#5a2a34;transition:fill 1.2s .6s}
+.wd-lofi .jr-lamp.chochin.lit .bulb{fill:#ff8a6a}
+.wd-lofi .jr-lamp.chochin .band,.wd-lofi .jr-lamp.chochin .post{stroke:#2a1a20;stroke-width:2;fill:none}
+.wd-lofi .jr-layer.near svg{fill:var(--near)}
+.wd-lofi .jr-layer.near .bloom{fill:#f4a6c0;opacity:.85}
+.wd-lofi .jr-layer.near .trunk{fill:none;stroke:#2a1a26;stroke-width:5;stroke-linecap:round}
+.wd-lofi .pane{inset:0;border:clamp(14px,2.6vw,30px) solid #2a1f3a;border-radius:6px;box-shadow:inset 0 0 0 2px #46385e,inset 0 0 60px rgba(20,10,40,.55)}
+.wd-lofi .scan{inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:normal}
+.wd-lofi .sill{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(36px,7vh,70px)}
+.wd-lofi .cat{position:absolute;right:clamp(16px,6vw,90px);bottom:clamp(26px,5vh,50px);width:clamp(80px,12vw,140px)}
+.wd-lofi .plant{position:absolute;left:clamp(14px,4vw,60px);bottom:clamp(22px,4.4vh,44px);width:clamp(52px,7vw,90px)}
+.wd-lofi .mug{position:absolute;left:clamp(76px,12vw,170px);bottom:clamp(26px,5vh,50px);width:clamp(30px,4vw,48px)}
+.wd-lofi .steam{animation:wd-steam 3s ease-in-out infinite}
+@media(max-width:600px){.wd-lofi .mug{display:none}.wd-lofi .cat{width:70px}}
+
+/* Each world moves in its own way between chapters */
+.wd-book .jr-scene.out-fwd{animation:wd-place .9s cubic-bezier(.55,0,.4,1) both}
+@keyframes wd-place{to{opacity:0;transform:translateY(40px) rotate(-3deg) scale(.94)}}
+.wd-stars .jr-scene.out-fwd{animation:wd-rise .9s cubic-bezier(.55,0,.4,1) both}
+@keyframes wd-rise{to{opacity:0;transform:translateY(-60px) scale(.88)}}
+.wd-seaside .jr-scene.out-fwd{animation:wd-drift .9s cubic-bezier(.55,0,.4,1) both}
+@keyframes wd-drift{to{opacity:0;transform:translateX(-80px) rotate(-4deg)}}
+.wd-seasons .jr-scene.out-fwd{animation:wd-fade .9s ease both}
+@keyframes wd-fade{to{opacity:0;transform:scale(1.04)}}
+.wd-lofi .jr-scene.out-fwd{animation:wd-slip .9s cubic-bezier(.55,0,.4,1) both}
+@keyframes wd-slip{to{opacity:0;transform:translateX(60px) rotate(2deg)}}
